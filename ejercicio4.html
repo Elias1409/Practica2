@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Arreglos</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        button { padding: 10px 20px; background-color: #fd7e14; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #d9650a; }
+        #lista { margin-top: 20px; border: 1px solid #ccc; padding: 15px; display: none; }
+        #lista p { margin: 5px 0; }
+        #promedio { margin-top: 10px; font-weight: bold; font-size: 16px; border-top: 1px solid #ccc; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Manipulación de Arreglos</h2>
+
+    <button onclick="mostrarEstudiantes()">Mostrar estudiantes</button>
+
+    <div id="lista"></div>
+
+    <script>
+        var estudiantes = [
+            { nombre: "Carlos",   apellido: "Ramírez",  nota: 85 },
+            { nombre: "María",    apellido: "Jiménez",  nota: 92 },
+            { nombre: "Pedro",    apellido: "Solano",   nota: 78 },
+            { nombre: "Lucía",    apellido: "Mora",     nota: 95 },
+            { nombre: "Andrés",   apellido: "Castro",   nota: 60 }
+        ];
+
+        function mostrarEstudiantes() {
+            var lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            var sumaNotas = 0;
+
+            estudiantes.forEach(function(estudiante) {
+                var p = document.createElement("p");
+                p.textContent = estudiante.nombre + " " + estudiante.apellido;
+                lista.appendChild(p);
+                sumaNotas = sumaNotas + estudiante.nota;
+            });
+
+            var promedio = sumaNotas / estudiantes.length;
+
+            var pPromedio = document.createElement("p");
+            pPromedio.id = "promedio";
+            pPromedio.textContent = "Promedio de notas: " + promedio.toFixed(2);
+            lista.appendChild(pPromedio);
+
+            lista.style.display = "block";
+        }
+    </script>
+</body>
+</html>

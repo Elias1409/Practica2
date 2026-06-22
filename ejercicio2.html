@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Manipulación del DOM</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #1e7e34; }
+        #parrafo { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h2>Manipulación del DOM</h2>
+
+    <p id="parrafo">Este es el texto original del párrafo.</p>
+
+    <button onclick="cambiarTexto()">Cambiar texto</button>
+
+    <script>
+        function cambiarTexto() {
+            var parrafo = document.getElementById("parrafo");
+            parrafo.textContent = "¡El texto fue cambiado con JavaScript!";
+        }
+    </script>
+</body>
+</html>

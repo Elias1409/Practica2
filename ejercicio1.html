@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Cargas Sociales</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #resultado { margin-top: 20px; border: 1px solid #ccc; padding: 15px; display: none; }
+        #resultado p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h2>Cálculo de Cargas Sociales - Costa Rica</h2>
+
+    <label>Salario Bruto (₡):</label>
+    <input type="number" id="salario" placeholder="Ej: 500000">
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado">
+        <h3>Resultados:</h3>
+        <p><strong>Seguro de Salud (CCSS 5.50%):</strong> ₡<span id="salud"></span></p>
+        <p><strong>Pensión IVM (CCSS 2.67%):</strong> ₡<span id="pension"></span></p>
+        <p><strong>Pensión Complementaria (1.00%):</strong> ₡<span id="complementaria"></span></p>
+        <p><strong>Banco Popular (1.00%):</strong> ₡<span id="banco"></span></p>
+        <hr>
+        <p><strong>Total Cargas Sociales (10.17%):</strong> ₡<span id="totalCargas"></span></p>
+        <p><strong>Impuesto sobre la Renta:</strong> ₡<span id="renta"></span></p>
+        <hr>
+        <p><strong>Salario Neto:</strong> ₡<span id="neto"></span></p>
+    </div>
+
+    <script>
+        function calcular() {
+            var salario = parseFloat(document.getElementById("salario").value);
+
+            if (isNaN(salario) || salario <= 0) {
+                alert("Por favor ingrese un salario válido.");
+                return;
+            }
+
+            // Cargas sociales del trabajador (obreras)
+            var salud          = salario * 0.0550;
+            var pension        = salario * 0.0267;
+            var complementaria = salario * 0.0100;
+            var banco          = salario * 0.0100;
+            var totalCargas    = salud + pension + complementaria + banco;
+
+            // Base imponible para el impuesto de renta
+            var baseRenta = salario - totalCargas;
+
+            // Tramos de renta mensual 2024 (Ministerio de Hacienda CR)
+            var impuestoRenta = 0;
+            if (baseRenta <= 940000) {
+                impuestoRenta = 0;
+            } else if (baseRenta <= 1381000) {
+                impuestoRenta = (baseRenta - 940000) * 0.10;
+            } else if (baseRenta <= 2423000) {
+                impuestoRenta = (1381000 - 940000) * 0.10 + (baseRenta - 1381000) * 0.15;
+            } else if (baseRenta <= 4845000) {
+                impuestoRenta = (1381000 - 940000) * 0.10 + (2423000 - 1381000) * 0.15 + (baseRenta - 2423000) * 0.20;
+            } else {
+                impuestoRenta = (1381000 - 940000) * 0.10 + (2423000 - 1381000) * 0.15 + (4845000 - 2423000) * 0.20 + (baseRenta - 4845000) * 0.25;
+            }
+
+            var salarioNeto = salario - totalCargas - impuestoRenta;
+
+            // Mostrar resultados
+            document.getElementById("salud").textContent          = salud.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("pension").textContent        = pension.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("complementaria").textContent = complementaria.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("banco").textContent          = banco.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("totalCargas").textContent    = totalCargas.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("renta").textContent          = impuestoRenta.toLocaleString("es-CR", {minimumFractionDigits: 2});
+            document.getElementById("neto").textContent           = salarioNeto.toLocaleString("es-CR", {minimumFractionDigits: 2});
+
+            document.getElementById("resultado").style.display = "block";
+        }
+    </script>
+</body>
+</html>
